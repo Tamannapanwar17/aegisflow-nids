@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AegisFlow — Explainable NIDS SOC Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>AegisFlow Threat Monitor</h1>
+      <p>Core Java Gateway + MySQL + Keras MultiHeadAttention Transformer</p>
+    </div>
+    <button onclick="simulateAttack()">Simulate DDoS Flow</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Live Intrusion Alerts (MySQL)</h2>
+      <div id="alerts-list">Loading alerts...</div>
+    </div>
+    <div class="card">
+      <h2>Keras Attention Feature Attribution</h2>
+      <p id="selected-meta">Select an alert to inspect which packet features triggered the Transformer.</p>
+      <div id="attention-bars"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

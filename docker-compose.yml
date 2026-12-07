@@ -1,0 +1,39 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-aegisflow_db}
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 10
+
+  ml-service:
+    build: ./ml-service
+    ports:
+      - "8000:8000"
+
+  java-gateway:
+    build: ./java-gateway
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+    environment:
+      DB_URL: jdbc:mysql://mysql-db:3306/${MYSQL_DATABASE:-aegisflow_db}
+      DB_USER: root
+      DB_PASS: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      ML_URL: http://ml-service:8000/predict
+    ports:
+      - "8080:8080"
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    ports:
+      - "3000:80"
