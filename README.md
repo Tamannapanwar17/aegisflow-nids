@@ -15,6 +15,3 @@ docker compose up --build
 
 ## Live SOC Dashboard Preview
 ![AegisFlow SOC Dashboard](dashboard.png)
-
-## Live SOC Dashboard Preview
-![AegisFlow SOC Dashboard](dashboard.png)
